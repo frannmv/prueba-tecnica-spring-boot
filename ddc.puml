@@ -1,0 +1,37 @@
+@startuml
+
+class Sucursal {
+    - nombre : String
+    - ubicacion : Ubicacion
+}
+
+class Ubicacion {
+    - x : Double
+    - y : Double
+}
+
+class Producto {
+    - nombre : String
+    - precio : BigDecimal
+    - categoria : String
+}
+
+class Venta {
+    - sucursal : Sucursal
+    - detalle : List<DetalleVenta>
+    - fehca : LocalDate
+}
+
+class DetalleVenta {
+    - producuto : Producto
+    - cantidad : int
+    - precioUnitario : BigDecimal
+}
+
+Venta --> Sucursal
+Venta --> DetalleVenta
+
+DetalleVenta --> Producto
+
+Sucursal --> Ubicacion
+@enduml
